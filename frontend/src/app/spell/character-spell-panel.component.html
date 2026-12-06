@@ -1,7 +1,7 @@
 @if (!allBooks) {
   <mat-spinner></mat-spinner>
 } @else {
-  <spell-book-browser class="panel" [books]="books" [(selectedBookId)]="selectedBookId">
+  <spell-book-browser class="panel" [books]="books" [(selectedBookId)]="selectedBookId" [ingredientStock]="ingredientStock">
     <button mat-stroked-button (click)="openAddDialog()">
       <mat-icon>add</mat-icon>
       Ajouter un grimoire

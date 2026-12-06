@@ -14,6 +14,9 @@
       @for (tag of spell.data.tags; track tag) {
         <span class="chip chip-tag">{{ tag }}</span>
       }
+      @if (missingIngredients) {
+        <span class="chip chip-missing"><mat-icon inline>warning</mat-icon> Ingrédients manquants</span>
+      }
     </div>
   </header>
 
@@ -39,6 +42,24 @@
     <div class="section level-details">
       <span class="label">Selon le niveau</span>
       <div class="markdown" [innerHTML]="spell.data.levelDetails | markdown"></div>
+    </div>
+  }
+
+  @if (ingredients.length) {
+    <div class="section ingredients">
+      <span class="label">Ingrédients</span>
+      <ul>
+        @for (ingredient of ingredients; track $index) {
+          <li>
+            {{ ingredient.text }}
+            @if (ingredient.owned !== undefined) {
+              <span class="stock" [class.missing]="!ingredient.enough">
+                {{ ingredient.owned }} dans l'inventaire
+              </span>
+            }
+          </li>
+        }
+      </ul>
     </div>
   }
 

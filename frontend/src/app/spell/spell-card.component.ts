@@ -4,8 +4,11 @@ import {MarkdownPipe} from '../markdown/markdown.pipe';
 import {SpellBookKind, SpellResponse} from '../api/responses';
 import {
     creatureStats,
+    IngredientStock,
     invocationQuickInfos,
     SPELL_KIND_LABELS,
+    SpellIngredientLine,
+    spellIngredientLines,
     SpellListSection,
     spellListSections,
     SpellQuickInfo,
@@ -26,12 +29,18 @@ import {
 export class SpellCardComponent implements OnChanges {
     @Input({required: true}) spell!: SpellResponse;
     @Input({required: true}) bookKind!: SpellBookKind;
+    /**
+     * Items owned by the caster. When set, the ingredients are always visible, with the number of linked items owned
+     */
+    @Input() ingredientStock?: IngredientStock;
 
     kindLabel = '';
     quickInfos: SpellQuickInfo[] = [];
     invocationInfos: SpellQuickInfo[] = [];
     creatureStats: { label: string, value: string }[] = [];
     listSections: SpellListSection[] = [];
+    ingredients: SpellIngredientLine[] = [];
+    missingIngredients = false;
     hasDetails = false;
 
     ngOnChanges() {
@@ -40,7 +49,9 @@ export class SpellCardComponent implements OnChanges {
         this.quickInfos = spellQuickInfos(spell);
         this.invocationInfos = invocationQuickInfos(spell);
         this.creatureStats = creatureStats(spell);
-        this.listSections = spellListSections(spell, this.bookKind);
+        this.ingredients = this.ingredientStock ? spellIngredientLines(spell, this.ingredientStock) : [];
+        this.missingIngredients = this.ingredients.some(i => i.enough === false);
+        this.listSections = spellListSections(spell, this.bookKind, !this.ingredientStock);
         this.hasDetails = this.listSections.length > 0
             || this.invocationInfos.length > 0
             || this.creatureStats.length > 0

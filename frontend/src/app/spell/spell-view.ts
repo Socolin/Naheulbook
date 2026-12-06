@@ -108,14 +108,46 @@ export function spellQuickInfos(spell: SpellResponse): SpellQuickInfo[] {
     ].filter((x): x is SpellQuickInfo => !!x);
 }
 
-export function spellListSections(spell: SpellResponse, bookKind: SpellBookKind): SpellListSection[] {
+/** Number of items owned, by item template id */
+export type IngredientStock = ReadonlyMap<string, number>;
+
+export interface SpellIngredientLine {
+    text: string;
+    /** Number of linked items in the inventory. Absent when the ingredient is not linked to an item template */
+    owned?: number;
+    /** The inventory holds at least the quantity required */
+    enough?: boolean;
+}
+
+export function spellIngredientLines(spell: SpellResponse, stock: IngredientStock): SpellIngredientLine[] {
+    return (spell.data.ingredients ?? []).map(ingredient => {
+        if (!ingredient.itemTemplateId) {
+            return {text: ingredient.text};
+        }
+        const owned = stock.get(ingredient.itemTemplateId) ?? 0;
+        return {text: ingredient.text, owned, enough: owned >= (ingredient.quantity ?? 1)};
+    });
+}
+
+/**
+ * Number of items owned by template: the quantity of quantifiable items, 1 for the others
+ */
+export function computeIngredientStock(items: { template: { id: string }, data: { quantity?: number } }[]): Map<string, number> {
+    const stock = new Map<string, number>();
+    for (const item of items) {
+        stock.set(item.template.id, (stock.get(item.template.id) ?? 0) + (item.data.quantity ?? 1));
+    }
+    return stock;
+}
+
+export function spellListSections(spell: SpellResponse, bookKind: SpellBookKind, withIngredients = true): SpellListSection[] {
     const data = spell.data;
     const sections: { label: string, items: string[] }[] = [
         {label: 'Usages', items: data.usages ?? []},
         {label: 'Bénéfices', items: data.benefits ?? []},
         {label: 'Effets', items: data.effects ?? []},
         {label: 'Restrictions', items: data.restrictions ?? []},
-        {label: 'Ingrédients', items: (data.ingredients ?? []).map(i => i.text)},
+        {label: 'Ingrédients', items: withIngredients ? (data.ingredients ?? []).map(i => i.text) : []},
         {label: 'Caractéristiques', items: data.characteristics ?? []},
         {label: bookKind === 'mage' || bookKind === 'rare' ? 'Mot de pouvoir' : 'Prière', items: data.powerWord ?? []},
     ];

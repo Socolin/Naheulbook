@@ -10,6 +10,7 @@ import {NhbkMatDialog} from '../material-workaround';
 import {SpellService} from './spell.service';
 import {SpellBookBrowserComponent} from './spell-book-browser.component';
 import {CharacterSpellBook, getCharacterSpellBooks, SPELL_BOOK_SOURCE_LABELS} from './character-spells';
+import {computeIngredientStock, IngredientStock} from './spell-view';
 import {
     CharacterSpellBookDialogComponent,
     CharacterSpellBookDialogData,
@@ -36,6 +37,8 @@ export class CharacterSpellPanelComponent implements OnInit, OnDestroy {
 
     private cacheKey?: string;
     private cachedBooks: CharacterSpellBook[] = [];
+    private stockKey?: string;
+    private cachedStock: IngredientStock = new Map();
     private readonly subscription = new Subscription();
     constructor(
         private readonly spellService: SpellService,
@@ -70,6 +73,16 @@ export class CharacterSpellPanelComponent implements OnInit, OnDestroy {
             this.cachedBooks = getCharacterSpellBooks(this.allBooks, input);
         }
         return this.cachedBooks;
+    }
+
+    /** Items of the inventory by template. Items and quantities are updated in place, so the key is rebuilt each time */
+    get ingredientStock(): IngredientStock {
+        const key = this.character.items.map(i => i.template.id + ':' + (i.data.quantity ?? 1)).join('|');
+        if (key !== this.stockKey) {
+            this.stockKey = key;
+            this.cachedStock = computeIngredientStock(this.character.items);
+        }
+        return this.cachedStock;
     }
 
     async openAddDialog() {

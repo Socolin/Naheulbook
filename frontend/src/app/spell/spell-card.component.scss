@@ -76,6 +76,12 @@
         }
     }
 
+    .chip-missing {
+        gap: 4px;
+        background: var(--mat-sys-error-container);
+        color: var(--mat-sys-on-error-container);
+    }
+
     .chip-tag {
         background: transparent;
         border: 1px solid var(--mat-sys-outline-variant);
@@ -189,6 +195,25 @@
 
         li {
             margin: 2px 0;
+        }
+    }
+}
+
+.ingredients {
+    padding-bottom: 4px;
+
+    .stock {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 0 8px;
+        border-radius: 8px;
+        font: var(--mat-sys-label-medium);
+        background: color-mix(in srgb, var(--mat-sys-tertiary) 14%, transparent);
+        color: var(--mat-sys-tertiary);
+
+        &.missing {
+            background: var(--mat-sys-error-container);
+            color: var(--mat-sys-on-error-container);
         }
     }
 }

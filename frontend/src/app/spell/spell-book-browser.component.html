@@ -65,7 +65,7 @@
           <h4 class="level-title">{{ group.label }}</h4>
           <div class="spells">
             @for (spell of group.spells; track spell.id) {
-              <spell-card [spell]="spell" [bookKind]="selected.book.kind"></spell-card>
+              <spell-card [spell]="spell" [bookKind]="selected.book.kind" [ingredientStock]="ingredientStock"></spell-card>
             }
           </div>
         }

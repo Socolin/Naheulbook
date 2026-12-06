@@ -7,7 +7,7 @@ import {MatIcon} from '@angular/material/icon';
 import {MatIconButton} from '@angular/material/button';
 import {SpellBookResponse, SpellResponse} from '../api/responses';
 import {SpellCardComponent} from './spell-card.component';
-import {normalizeForSearch, spellSearchText} from './spell-view';
+import {IngredientStock, normalizeForSearch, spellSearchText} from './spell-view';
 
 /** A spell book with the spells available to someone (character, monster…) */
 export interface SpellBookEntry {
@@ -51,6 +51,8 @@ interface SpellLevelGroup {
 export class SpellBookBrowserComponent<T extends SpellBookEntry = SpellBookEntry> {
     @Input({required: true}) books: T[] = [];
     @Input() selectedBookId?: string;
+    /** Items owned by the caster, to show the number of ingredients available */
+    @Input() ingredientStock?: IngredientStock;
     @Output() selectedBookIdChange = new EventEmitter<string>();
 
     @ContentChild('bookMeta') bookMetaTemplate?: TemplateRef<SpellBookEntryTemplateContext<T>>;
