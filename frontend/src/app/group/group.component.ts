@@ -1,3 +1,4 @@
+import {HttpErrorResponse} from '@angular/common/http';
 import {forkJoin, Subscription} from 'rxjs';
 import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -406,6 +407,15 @@ export class GroupComponent implements OnInit, OnDestroy {
                             this.npcs = npcs;
                         });
                         this.registerQuickActions();
+                    },
+                    (error) => {
+                        this.loadingGroup = false;
+                        if (error instanceof HttpErrorResponse && (error.status === 403 || error.status === 404)) {
+                            this.notification.error('Groupe introuvable ou accès refusé');
+                            this.router.navigate(['/gm', 'group', 'list']);
+                            return;
+                        }
+                        throw error;
                     }
                 );
             }

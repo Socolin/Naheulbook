@@ -1,4 +1,4 @@
-import {map, retryWhen, share} from 'rxjs/operators';
+import {map, retryWhen, share, tap} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {from, Observable, ReplaySubject} from 'rxjs';
@@ -32,14 +32,13 @@ export class LoginService {
             loginToken: loginToken,
             redirectUri: redirectUri
         }).pipe(
+            tap(user => {
+                this.loggedUser.next(user.userInfo);
+                this.currentLoggedUser = user.userInfo;
+                this.currentJwt = user.token;
+            }),
             share()
         );
-
-        fbLogin.subscribe(user => {
-            this.loggedUser.next(user.userInfo);
-            this.currentLoggedUser = user.userInfo;
-            this.currentJwt = user.token;
-        });
 
         return fbLogin;
     }
@@ -50,14 +49,13 @@ export class LoginService {
             loginToken: loginToken,
             redirectUri: redirectUri
         }).pipe(
+            tap(user => {
+                this.loggedUser.next(user.userInfo);
+                this.currentLoggedUser = user.userInfo;
+                this.currentJwt = user.token;
+            }),
             share()
         );
-
-        googleLogin.subscribe(user => {
-            this.loggedUser.next(user.userInfo);
-            this.currentLoggedUser = user.userInfo;
-            this.currentJwt = user.token;
-        });
 
         return googleLogin;
     }
@@ -68,14 +66,13 @@ export class LoginService {
             loginToken: loginToken,
             redirectUri: redirectUri
         }).pipe(
+            tap(user => {
+                this.loggedUser.next(user.userInfo);
+                this.currentLoggedUser = user.userInfo;
+                this.currentJwt = user.token;
+            }),
             share()
         );
-
-        microsoftLogin.subscribe(user => {
-            this.loggedUser.next(user.userInfo);
-            this.currentLoggedUser = user.userInfo;
-            this.currentJwt = user.token;
-        });
 
         return microsoftLogin;
     }

@@ -12,6 +12,13 @@ if (environment.production) {
         dsn: environment.sentryDsn,
         // Same build is deployed on every server, so detect the environment from the hostname
         environment: window.location.hostname.startsWith('staging.') ? 'staging' : 'production',
+        // Errors thrown by scripts injected by in-app browsers (Facebook, Instagram...), not by our code
+        ignoreErrors: [
+            'Java object is gone',
+        ],
+        denyUrls: [
+            /^iabjs:\/\//,
+        ],
         beforeSend(event: Event, hint?: EventHint) {
             const processedEvent = {...event};
             if (hint && hint.originalException && hint.originalException instanceof Error) {

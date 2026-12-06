@@ -5,6 +5,7 @@ import {LogoutComponent} from './user/logout.component';
 import {LoginComponent} from './user/login.component';
 import {LoggedComponent} from './user/logged.component';
 import {UserProfileComponent} from './user/user-profile.component';
+import {AuthGuard} from './user/auth-guard';
 
 export const routes: Routes = [
     {
@@ -54,5 +55,9 @@ export const routes: Routes = [
     {
         path: 'profile',
         component: UserProfileComponent,
+        canActivate: [AuthGuard],
+        data: {
+            authGuardRedirect: '/login/profile'
+        },
     }
 ];

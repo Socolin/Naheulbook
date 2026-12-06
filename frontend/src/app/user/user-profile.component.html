@@ -50,17 +50,19 @@
         Certains service change leur règles parfois et il est possible qu'il ne soit pas possible
         temporairement de se connecter avec un service, le temps que le problème soit corrigé.
       </p>
-      <div class="linked-account-list">
-        <button mat-raised-button color="primary" (click)="linkTo('facebook')"
-          [disabled]="profile.linkedWithFb">Facebook
-        </button>
-        <button mat-raised-button color="primary" (click)="linkTo('google')"
-          [disabled]="profile.linkedWithGoogle">Google
-        </button>
-        <button mat-raised-button color="primary" (click)="linkTo('microsoft')"
-          [disabled]="profile.linkedWithMicrosoft">Microsoft
-        </button>
-      </div>
+      @if (profile) {
+        <div class="linked-account-list">
+          <button mat-raised-button color="primary" (click)="linkTo('facebook')"
+            [disabled]="profile.linkedWithFb">Facebook
+          </button>
+          <button mat-raised-button color="primary" (click)="linkTo('google')"
+            [disabled]="profile.linkedWithGoogle">Google
+          </button>
+          <button mat-raised-button color="primary" (click)="linkTo('microsoft')"
+            [disabled]="profile.linkedWithMicrosoft">Microsoft
+          </button>
+        </div>
+      }
     </mat-card-content>
   </mat-card>
 

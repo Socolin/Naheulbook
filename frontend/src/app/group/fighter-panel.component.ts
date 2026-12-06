@@ -1,4 +1,5 @@
 import {forkJoin} from 'rxjs';
+import {HttpErrorResponse} from '@angular/common/http';
 import {Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 
 import {ItemService} from '../item';
@@ -215,6 +216,15 @@ export class FighterPanelComponent implements OnInit, OnDestroy {
                     this.groupService.saveChangedTime(this.group.id, changes).subscribe();
                 }
                 this.registerCombatQuickActions();
+            },
+            (error) => {
+                // The combat was already ended (ex: from another tab), just sync the local state
+                if (error instanceof HttpErrorResponse && error.status === 400) {
+                    this.group.data.changeValue('inCombat', false);
+                    this.registerCombatQuickActions();
+                    return;
+                }
+                throw error;
             }
         );
     }
