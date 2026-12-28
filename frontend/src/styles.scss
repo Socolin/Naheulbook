@@ -86,6 +86,26 @@ hr {
 .nhbk-full-screen-dialog {
     --mat-dialog-container-color: var(--mat-sys-surface);
     --mat-dialog-supporting-text-color: var(--mat-sys-on-surface);
+
+    .mat-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        gap: 8px;
+        padding: 0 8px;
+
+        > * {
+            flex: none;
+        }
+
+        > span:first-of-type,
+        > .toolbar-title {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
 }
 
 // Leaflet tooltips are created outside of Angular templates

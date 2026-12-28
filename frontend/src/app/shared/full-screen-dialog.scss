@@ -1,12 +1,5 @@
-@use "../../app/style/responsive-utils" as responsive;
-
 :host {
     display: block;
-    padding-top: 72px;
-
-    @include responsive.for-phone-only {
-        padding-top: 64px;
-    }
 
     .content {
         margin-left: auto;
@@ -29,17 +22,6 @@
     }
 
     mat-toolbar {
-        position: fixed;
-        z-index: 1000;
-        top: 0;
-        display: grid;
-        grid-template-columns: auto minmax(100px, 1fr) auto;
-        grid-gap: 16px;
-
-        span {
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            overflow: hidden;
-        }
+        margin-bottom: 8px;
     }
 }
