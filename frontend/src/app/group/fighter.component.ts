@@ -235,7 +235,7 @@ export class FighterComponent implements OnInit {
             this.monsterService.updateMonster(this.fighter.id, {name}).subscribe(() => {
                 this.fighter.monster.name = name;
             });
-            this.monsterService.updateMonsterData(this.fighter.id, data).subscribe(() => {
+            this.monsterService.updateMonsterData(this.fighter.id, monsterData).subscribe(() => {
                 this.fighter.monster.data = monsterData;
             });
         });
