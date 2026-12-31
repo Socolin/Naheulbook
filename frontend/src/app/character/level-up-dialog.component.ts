@@ -196,7 +196,7 @@ export class LevelUpDialogComponent {
             {data: {title: kind === 'talent' ? 'Choisir un talent' : 'Choisir une maîtrise', singleChoice: true, ...candidates}}
         );
         const result = await firstValueFrom(dialogRef.afterClosed());
-        const chosen = all.find(x => x.id === result?.selectedIds[0]);
+        const chosen = all.find(x => x.id === result?.selectedIds?.[0]);
         if (!chosen || kind !== this.levelUpInfo.pointKind) {
             return;
         }

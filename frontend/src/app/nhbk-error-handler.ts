@@ -18,8 +18,15 @@ if (environment.production) {
         ],
         denyUrls: [
             /^iabjs:\/\//,
+            // Errors thrown by browser extensions
+            /^(chrome|moz|safari(-web)?)-extension:\/\//,
         ],
         beforeSend(event: Event, hint?: EventHint) {
+            // Expired session: NhbkErrorHandler redirects to the login page, nothing to report.
+            // Those can reach Sentry directly when RxJS rethrows an unhandled subscription error in a setTimeout.
+            if (hint?.originalException instanceof HttpErrorResponse && hint.originalException.status === 401) {
+                return null;
+            }
             const processedEvent = {...event};
             if (hint && hint.originalException && hint.originalException instanceof Error) {
                 processedEvent.extra = processedEvent.extra || {};
